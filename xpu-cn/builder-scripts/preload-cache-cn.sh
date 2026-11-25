@@ -15,7 +15,8 @@ cd /default-comfyui-bundle
 git clone 'https://gh-proxy.org/https://github.com/Comfy-Org/ComfyUI.git'
 cd /default-comfyui-bundle/ComfyUI
 # 使用稳定版 ComfyUI（GitHub 上有发布标签）
-git reset --hard "$(git tag | grep -e '^v' | sort -V | tail -1)"
+latest_release_tag=$(curl -sL https://gh-proxy.org/https://api.github.com/repos/Comfy-Org/ComfyUI/releases/latest | jq -r '.tag_name')
+git reset --hard "${latest_release_tag}"
 
 echo "########################################"
 echo "[INFO] 配置 ComfyUI 与 Manager..."

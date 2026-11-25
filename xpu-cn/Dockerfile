@@ -76,6 +76,7 @@ fd-find \
 vim \
 micro \
 which \
+jq \
 rsync
 
 RUN --mount=type=cache,target=/var/cache/dnf \
