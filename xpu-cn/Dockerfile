@@ -27,19 +27,17 @@ RUN if [ "${USING_GITHUB_ACTIONS}" = "false" ]; then \
 
 RUN --mount=type=cache,target=/var/cache/dnf \
     if [ "${USING_GITHUB_ACTIONS}" = "false" ]; then \
-        sed -e 's|^metalink=|#metalink=|g' \
-            -e 's|^#baseurl=http://download.example/pub/fedora/linux|baseurl=https://mirrors.cernet.edu.cn/fedora|g' \
-            -i.bak \
-            /etc/yum.repos.d/fedora.repo \
-            /etc/yum.repos.d/fedora-updates.repo \
-        && dnf config-manager setopt fedora-cisco-openh264.enabled=0 \
-        && dnf install -y --nogpgcheck \
+        dnf install -y --nogpgcheck \
             'https://mirrors.cernet.edu.cn/rpmfusion/free/fedora/rpmfusion-free-release-44.noarch.rpm' \
-        && sed -e 's!^metalink=!#metalink=!g' \
-            -e 's!^mirrorlist=!#mirrorlist=!g' \
-            -e 's!^#baseurl=!baseurl=!g' \
-            -e 's!https\?://download1\.rpmfusion\.org/!https://mirrors.cernet.edu.cn/rpmfusion/!g' \
-            -i.bak /etc/yum.repos.d/rpmfusion*.repo ; \
+        && dnf config-manager setopt \
+            fedora.baseurl='https://mirrors.cernet.edu.cn/fedora/releases/$releasever/Everything/$basearch/os/' \
+        && dnf config-manager setopt \
+            updates.baseurl='https://mirrors.cernet.edu.cn/fedora/updates/$releasever/Everything/$basearch/' \
+        && dnf config-manager setopt \
+            rpmfusion-free.baseurl='https://mirrors.cernet.edu.cn/rpmfusion/free/fedora/releases/$releasever/Everything/$basearch/os/' \
+        && dnf config-manager setopt \
+            rpmfusion-free-updates.baseurl='https://mirrors.cernet.edu.cn/rpmfusion/free/fedora/updates/$releasever/$basearch/' \
+        && dnf config-manager setopt fedora-cisco-openh264.enabled=0 ; \
     else \
         dnf install -y --nogpgcheck \
             'https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-44.noarch.rpm' ; \
@@ -222,16 +220,14 @@ ENV HF_ENDPOINT="https://hf-mirror.com"
 ENV GITHUB_ENDPOINT="https://gh-proxy.org/https://github.com"
 
 RUN if [ "${USING_GITHUB_ACTIONS}" = "true" ]; then \
-        sed -e 's|^metalink=|#metalink=|g' \
-            -e 's|^#baseurl=http://download.example/pub/fedora/linux|baseurl=https://mirrors.cernet.edu.cn/fedora|g' \
-            -i.bak \
-            /etc/yum.repos.d/fedora.repo \
-            /etc/yum.repos.d/fedora-updates.repo \
-        && sed -e 's!^metalink=!#metalink=!g' \
-            -e 's!^mirrorlist=!#mirrorlist=!g' \
-            -e 's!^#baseurl=!baseurl=!g' \
-            -e 's!https\?://download1\.rpmfusion\.org/!https://mirrors.cernet.edu.cn/rpmfusion/!g' \
-            -i.bak /etc/yum.repos.d/rpmfusion*.repo \
+        dnf config-manager setopt \
+            fedora.baseurl='https://mirrors.cernet.edu.cn/fedora/releases/$releasever/Everything/$basearch/os/' \
+        && dnf config-manager setopt \
+            updates.baseurl='https://mirrors.cernet.edu.cn/fedora/updates/$releasever/Everything/$basearch/' \
+        && dnf config-manager setopt \
+            rpmfusion-free.baseurl='https://mirrors.cernet.edu.cn/rpmfusion/free/fedora/releases/$releasever/Everything/$basearch/os/' \
+        && dnf config-manager setopt \
+            rpmfusion-free-updates.baseurl='https://mirrors.cernet.edu.cn/rpmfusion/free/fedora/updates/$releasever/$basearch/' \
         && dnf config-manager setopt fedora-cisco-openh264.enabled=0 ; \
     fi
 
