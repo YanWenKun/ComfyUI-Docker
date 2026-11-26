@@ -125,14 +125,17 @@ You can install `nvtop` (works for Intel GPUs as well) on your host system to mo
 |===
 |args |description
 
-|--async-offload
-|Enable asynchronous offloading of models from VRAM to RAM. Gives subtle improvement. May have compatibility issues with certain VAEs.
+|--use-split-cross-attention --disable-xformers
+|Sacrifice speed to reduce VRAM usage. Use this if you get `UR_RESULT_ERROR_OUT_OF_RESOURCES` while running Z-Image-Turbo.
 
 |--disable-smart-memory
 |Force ComfyUI to offload models from VRAM to RAM more frequently. Mitigate memory leaks effectively, but slows performance and consumes more system RAM.
 
-|--lowvram
-|Force ComfyUI to split the model (UNET) into parts to use less VRAM, at the cost of speed. Use only if your VRAM is not enough.
+|--async-offload
+|Enable asynchronous offloading of models from VRAM to RAM. Gives subtle improvement. May have compatibility issues with certain VAEs.
+
+|--lowvram --disable-dynamic-vram
+|Force ComfyUI to run text encoders on CPU. Sacrifice speed to reduce VRAM usage. Use only if your VRAM is not enough.
 
 |--cpu-vae
 |Run the VAE on the CPU. Useful when you run into OOM during VAE stage.
