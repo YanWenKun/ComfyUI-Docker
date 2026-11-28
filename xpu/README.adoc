@@ -126,7 +126,7 @@ You can install `nvtop` (works for Intel GPUs as well) on your host system to mo
 |args |description
 
 |--use-split-cross-attention --disable-xformers
-|Sacrifice speed to reduce VRAM usage. Use this if you get `UR_RESULT_ERROR_OUT_OF_RESOURCES` while running Z-Image-Turbo.
+|Sacrifice speed to reduce VRAM usage. Use this if you get `UR_RESULT_ERROR_OUT_OF_RESOURCES` while running Z-Image-Turbo or Krea-2 (with a reasonable image size).
 
 |--disable-smart-memory
 |Force ComfyUI to offload models from VRAM to RAM more frequently. Mitigate memory leaks effectively, but slows performance and consumes more system RAM.

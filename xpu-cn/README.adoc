@@ -133,7 +133,7 @@ TIP: 以下参数大多为显存／内存管理。
 |启动参数 |说明
 
 |--use-split-cross-attention --disable-xformers
-|通过将注意力计算拆分来显著降低显存占用，牺牲计算速度。运行 Z-Image Turbo 模型时，如果报错 `UR_RESULT_ERROR_OUT_OF_RESOURCES`，需要使用该参数。
+|通过将注意力计算拆分来显著降低显存占用，牺牲计算速度。运行 Z-Image Turbo 、 Krea 2 模型时，如果报错 `UR_RESULT_ERROR_OUT_OF_RESOURCES`，需要使用该参数（同时注意图像尺寸）。
 
 |--disable-smart-memory
 |强制 ComfyUI 不要在显存中缓存模型权重，用完即卸载到内存中以释放显存。有效缓解显存泄漏问题，但会增加模型加载用时，并占用更多内存。
