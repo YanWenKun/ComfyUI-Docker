@@ -27,6 +27,7 @@ khatt
 lark
 loguru
 matrix-nio
+mediapipe
 mss
 nh3
 numba

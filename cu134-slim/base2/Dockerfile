@@ -47,8 +47,10 @@ RUN --mount=type=cache,target=/root/.cache/pip \
         -c /builder-scripts/constraints.txt \
         -r /builder-scripts/pak5.txt
 
+# Note the --no-build-isolation flag here (for source-installations)
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install \
+        --no-build-isolation \
         -c /builder-scripts/constraints.txt \
         -r /builder-scripts/pak7.txt
 
