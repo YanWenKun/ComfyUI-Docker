@@ -31,6 +31,7 @@ ARG PIP_NO_BUILD_ISOLATION=1
 RUN --mount=type=cache,target=/var/cache/dnf \
     dnf install -y --nogpgcheck \
         'https://mirrors.rpmfusion.org/free/el/rpmfusion-free-release-10.noarch.rpm' \
+    && dnf install -y epel-release \
     && dnf upgrade -y \
     && dnf install -y \
 python3.13-devel \
@@ -60,10 +61,12 @@ mesa-libGL \
 mesa-libEGL
 
 # RHEL 10 defaults to GCC 14
+# SoX is an (old) library for audio, used by some Qwen3-TTS nodes. Can be removed in the future.
 RUN --mount=type=cache,target=/var/cache/dnf \
     dnf install -y \
 gcc \
-gcc-c++
+gcc-c++ \
+sox-devel
 
 RUN cd /usr/local/bin \
     && curl -sSLO https://github.com/ninja-build/ninja/releases/latest/download/ninja-linux.zip \
