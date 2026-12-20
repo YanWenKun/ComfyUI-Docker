@@ -1,0 +1,51 @@
+name: Publish 'cu134-slim-base2' to Docker Hub
+
+on: 
+  workflow_dispatch: # Can be manually triggered
+  schedule: # Runs on every 1st & 16th day of the month, 05:00 UTC
+    - cron: '0 5 1,16 * *'
+  push: 
+    branches: [ main ]
+    paths-ignore:
+      - '**'
+      - '!cu134-slim/base2/Dockerfile'
+      - '!cu134-slim/base2/builder-scripts/**'
+      - '!.github/workflows/build-cu134-slim-base2.yml'
+
+jobs:
+
+  build-publish-cu134-slim-base2:
+    environment: Publish to Docker Hub
+    runs-on: ubuntu-latest
+    steps:
+      -
+        name: Get current date
+        id: date
+        run: echo "date=$(date +'%Y%m%d')" >> $GITHUB_OUTPUT
+      -
+        name: Git checkout
+        uses: actions/checkout@v7
+      -
+        name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+      -
+        name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+      -
+        name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_ACCESSTOKEN }}
+      -
+        name: Build and push 'cu134-slim-base2'
+        uses: docker/build-push-action@v7
+        with:
+          context: ./cu134-slim/base2
+          file: ./cu134-slim/base2/Dockerfile
+          build-args: |
+            USING_GITHUB_ACTIONS=true
+          tags: |
+            yanwk/comfyui-boot:cu134-slim-base2
+            yanwk/comfyui-boot:cu134-slim-base2-${{ steps.date.outputs.date }}
+          push: true
