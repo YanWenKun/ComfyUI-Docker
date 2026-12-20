@@ -72,7 +72,7 @@ RUN cd /usr/local/bin \
 
 RUN --mount=type=cache,target=/root/.cache/pip \
     python3.13 -m ensurepip --upgrade \
-    && python3.13 -m pip install pip wheel setuptools packaging
+    && python3.13 -m pip install --upgrade pip wheel setuptools==83.0.0 packaging
 
 ################################################################################
 # PyTorch
