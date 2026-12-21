@@ -7,6 +7,8 @@ image:https://github.com/YanWenKun/ComfyUI-Docker/actions/workflows/build-cu130-
 https://hub.docker.com/r/yanwk/comfyui-boot/tags?name=cu130-slim-v2[View on <Docker Hub>]
 
 
+NOTE: CUDA 13.0 images stays at PyTorch 2.14.1.
+
 ## What's New
 
 Unlike the previous images, the `cu130-slim-v2` image is adopting "dockerful" design, which emphasizes:
@@ -74,7 +76,7 @@ docker run -it --rm \
   -v "$(pwd)"/storage-user/output:/root/ComfyUI/output \
   -v "$(pwd)"/storage-user/user-profile:/root/ComfyUI/user \
   -v "$(pwd)"/storage-user/user-scripts:/root/user-scripts \
-  -e CLI_ARGS="--fast" \
+  -e CLI_ARGS="" \
   yanwk/comfyui-boot:cu130-slim-v2
 ----
 
@@ -112,7 +114,7 @@ podman run -it --rm \
   -v "$(pwd)"/storage-user/output:/root/ComfyUI/output \
   -v "$(pwd)"/storage-user/user-profile:/root/ComfyUI/user \
   -v "$(pwd)"/storage-user/user-scripts:/root/user-scripts \
-  -e CLI_ARGS="--fast" \
+  -e CLI_ARGS="" \
   docker.io/yanwk/comfyui-boot:cu130-slim-v2
 ----
 
@@ -156,8 +158,8 @@ Turn it off if you want stability over speed.
 |--disable-smart-memory
 |Force ComfyUI to offload models from VRAM to RAM more frequently. Slows performance but reduce memory leaks.
 
-|--lowvram
-|Force ComfyUI to split the model (UNET) into parts to use less VRAM, at the cost of speed.
+|--lowvram --disable-dynamic-vram
+|Force ComfyUI to run text encoders on CPU. Sacrifice speed to reduce VRAM usage. Use only if your VRAM is not enough.
 
 |--novram
 |Use system RAM only, no VRAM at all. Very slow.

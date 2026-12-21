@@ -6,7 +6,7 @@ This repo is for
 https://hub.docker.com/r/yanwk/comfyui-boot[Docker images] 
 that runs 
 https://github.com/Comfy-Org/ComfyUI[ComfyUI] - 
-an AIGC GUI powering node-based workflow.
+a modular AI engine for content creation.
 
 ## Quick Start - NVIDIA GPU
 
@@ -43,7 +43,7 @@ docker run -it --rm \
   -v "$(pwd)"/storage-user/user-profile:/root/ComfyUI/user \
   -v "$(pwd)"/storage-user/user-scripts:/root/user-scripts \
   -e CLI_ARGS="" \
-  yanwk/comfyui-boot:cu130-slim-v2
+  yanwk/comfyui-boot:cu132-slim
 ```
 
 ## CUDA Compatibility
@@ -61,10 +61,13 @@ The supported CUDA versions for each GPU architecture are shown in the table bel
 GTX 1660 
 | TITAN V | GTX 1080 | GTX 980
 
-| cu132
+| cu134
 | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ❌ | ❌ | ❌
 
-| cu130 ⭐
+| cu132 ⭐
+| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ❌ | ❌ | ❌
+
+| cu130
 | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ❌ | ❌ | ❌
 
 | cu126
@@ -72,13 +75,15 @@ GTX 1660
 
 |===
 
-* **CUDA 13.0 images are currently recommended**.
+* **CUDA 13.2 images are currently recommended**.
+
+** Current
+https://github.com/pytorch/pytorch/blob/main/RELEASE.md[PyTorch]
+targets CUDA 13.2 as the stable version.
 
 ** ComfyUI's
 https://github.com/Comfy-Org/comfy-kitchen[performance library]
-is currently developed based on CUDA 13.0,
-which is also considered one of the stable versions of
-https://github.com/pytorch/pytorch/issues/172663[PyTorch].
+is currently developed based on CUDA 13.x.
 
 * If you are unsure about your NVIDIA GPU architecture, see
 https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/[this article].
@@ -87,7 +92,7 @@ NOTE: __These CUDA compatibility limitations are due to the
 https://github.com/pytorch/pytorch/releases/tag/v2.8.0[PyTorch] toolchain,
 not the NVIDIA CUDA Toolkit.
 For more information, refer to the 
-https://github.com/pytorch/pytorch/blob/v2.12.0/.ci/manywheel/build_cuda.sh[PyTorch build script].__
+https://github.com/pytorch/pytorch/blob/v2.16.0/.ci/wheel/linux/build_env_setup.py[PyTorch build script].__
 
 
 ## CUDA Image Tags
@@ -96,17 +101,27 @@ https://github.com/pytorch/pytorch/blob/v2.12.0/.ci/manywheel/build_cuda.sh[PyTo
 
 The `slim` images start with only ComfyUI and ComfyUI-Manager, yet include many dependencies to make future Custom Node installation easier. Recommended for beginners.
 
-* link:cu130-slim-v2/README.adoc[`cu130-slim-v2`] ⭐
+* link:cu134/README.adoc[`cu134-slim`]
+** CUDA 13.4, Python 3.13 (with GIL), No xFormers
+** PyTorch 2.16.0 (or newer)
+
+* link:cu132/README.adoc[`cu132-slim`] ⭐
+** CUDA 13.2, Python 3.13 (with GIL), No xFormers
+** PyTorch 2.16.0 (or newer)
+
+* link:cu130-slim-v2/README.adoc[`cu130-slim-v2`]
 ** CUDA 13.0, Python 3.13 (with GIL), No xFormers
+** PyTorch 2.14.1
 
 * link:cu126-slim/README.adoc[`cu126-slim`]
 ** CUDA 12.6, Python 3.12
+** PyTorch 2.14.1
 
 ### MEGAPAK
 
-The `megapak` images are all-in-one bundles, including development kits and dozens of Custom Nodes for ComfyUI.
+The `megapak` images are all-in-one bundles, including development kits and dozens of Custom Nodes (plugins) for ComfyUI.
 
-* link:cu130-megapak-pt211/README.adoc[`cu130-megapak-pt211`] ⭐
+* link:cu130-megapak-pt211/README.adoc[`cu130-megapak-pt211`]
 ** CUDA 13.0, Python 3.13 (with GIL), GCC 14, PyTorch 2.11.0
 
 * link:cu126-megapak/README.adoc[`cu126-megapak`]

@@ -3,7 +3,7 @@
 中文 | ℹ️ *link:README.adoc[English]*
 
 https://github.com/Comfy-Org/ComfyUI[ComfyUI]
-是一套使用节点工作流的 AIGC 图形界面。 +
+是一套用于内容创作的 AI 引擎，使用节点工作流且模块化。 +
 本仓库所构建的
 https://hub.docker.com/r/yanwk/comfyui-boot[Docker 镜像]
 包含其依赖项，及下载／启动脚本。
@@ -43,7 +43,7 @@ docker run -it --rm \
   -v "$(pwd)"/storage-user/user-profile:/root/ComfyUI/user \
   -v "$(pwd)"/storage-user/user-scripts:/root/user-scripts \
   -e CLI_ARGS="" \
-  yanwk/comfyui-boot:cu130-slim-v2
+  yanwk/comfyui-boot:cu132-slim
 ```
 
 
@@ -60,10 +60,13 @@ docker run -it --rm \
 GTX 1660 
 | TITAN V | GTX 1080 | GTX 980
 
-| cu132
+| cu134
 | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ❌ | ❌ | ❌
 
-| cu130 ⭐
+| cu132 ⭐
+| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ❌ | ❌ | ❌
+
+| cu130
 | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ❌ | ❌ | ❌
 
 | cu126
@@ -71,20 +74,23 @@ GTX 1660
 
 |===
 
-* **推荐 CUDA 13.0**。当前
+* **推荐 CUDA 13.2**
+
+** 当前
+https://github.com/pytorch/pytorch/blob/main/RELEASE.md[PyTorch]
+将 CUDA 13.2 作为稳定版本
+
+** 当前
 https://github.com/Comfy-Org/comfy-kitchen[ComfyUI 的性能库]
-基于 `cu130` 开发，`cu130` 也是 PyTorch 当前的
-https://github.com/pytorch/pytorch/issues/172663[稳定版本]
-之一。
+基于 CUDA 13.x 开发
 
 * 如果你不清楚 GPU（如 Quadro、Tesla）是哪一代架构，参考
 https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/[这篇文章]
-。
 
 NOTE: __这些兼容性限制与 NVIDIA CUDA Toolkit 无直接关联，而是 PyTorch 官方为了避免二进制包过大而做出的取舍。可以参考其
 https://github.com/pytorch/pytorch/releases/tag/v2.8.0[发布说明]
 与
-https://github.com/pytorch/pytorch/blob/v2.12.0/.ci/manywheel/build_cuda.sh[编译脚本]
+https://github.com/pytorch/pytorch/blob/v2.16.0/.ci/wheel/linux/build_env_setup.py[编译脚本]
 。__
 
 
@@ -94,17 +100,27 @@ https://github.com/pytorch/pytorch/blob/v2.12.0/.ci/manywheel/build_cuda.sh[编�
 
 `slim` 镜像仅预装基本的 ComfyUI 与 Manager，同时预装大量依赖项，方便后续无痛安装热门自定义节点（扩展插件）。推荐初学者使用。
 
-* link:cu130-slim-v2/README.adoc[`cu130-slim-v2`] ⭐
+* link:cu134/README.adoc[`cu134-slim`]
+** CUDA 13.4, Python 3.13 (GIL 版本), 无 xFormers
+** PyTorch 2.16+
+
+* link:cu132/README.adoc[`cu132-slim`] ⭐
+** CUDA 13.2, Python 3.13 (GIL 版本), 无 xFormers
+** PyTorch 2.16+
+
+* link:cu130-slim-v2/README.adoc[`cu130-slim-v2`]
 ** CUDA 13.0, Python 3.13 (GIL 版本), 无 xFormers
+** PyTorch 2.14.1
 
 * link:cu126-slim/README.adoc[`cu126-slim`]
 ** CUDA 12.6, Python 3.12
+** PyTorch 2.14.1
 
 ### MEGAPAK
 
 `megapak` 镜像为整合包，包含开发套件与常用自定义节点（扩展插件）。
 
-* link:cu130-megapak-pt211/README.adoc[`cu130-megapak-pt211`] ⭐
+* link:cu130-megapak-pt211/README.adoc[`cu130-megapak-pt211`]
 ** CUDA 13.0, Python 3.13 (GIL 版本), GCC 14, PyTorch 2.11.0
 
 * link:cu126-megapak/README.adoc[`cu126-megapak`]

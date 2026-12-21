@@ -3,7 +3,7 @@ services:
   comfyui:
     init: true
     container_name: comfyui-cu134
-    image: "yanwk/comfyui-boot:cu134-slim-v2"
+    image: "yanwk/comfyui-boot:cu134-slim"
     pull_policy: daily
     build:
       context: .

@@ -44,7 +44,7 @@ docker run -it --rm \
   -v "$(pwd)"/storage-user/user-profile:/root/ComfyUI/user \
   -v "$(pwd)"/storage-user/user-scripts:/root/user-scripts \
   -e CLI_ARGS="" \
-  yanwk/comfyui-boot:cu130-slim-v2
+  yanwk/comfyui-boot:cu132-slim
 ```
 
 Once the app is loaded, visit http://localhost:8188/
@@ -55,11 +55,19 @@ Once the app is loaded, visit http://localhost:8188/
 Start with only ComfyUI and ComfyUI-Manager, yet include many dependencies to make future Custom Node installation easier.
 Recommended for beginners.
 
-- `cu130-slim-v2` [\[doc\]](https://github.com/YanWenKun/ComfyUI-Docker/tree/main/cu130-slim-v2) ⭐
-  - Using CUDA 13.0, Python 3.13 (with GIL). No xFormers by default
+- `cu134-slim` [\[doc\]](https://github.com/YanWenKun/ComfyUI-Docker/tree/main/cu134-slim)
+  - CUDA 13.4, Python 3.13. No xFormers by default
+
+- `cu132-slim` [\[doc\]](https://github.com/YanWenKun/ComfyUI-Docker/tree/main/cu132-slim) ⭐
+  - CUDA 13.2, Python 3.13. No xFormers by default
+
+- `cu130-slim-v2` [\[doc\]](https://github.com/YanWenKun/ComfyUI-Docker/tree/main/cu130-slim-v2)
+  - CUDA 13.0, Python 3.13. No xFormers by default
+  - PyTorch 2.14.1
 
 - `cu126-slim` [\[doc\]](https://github.com/YanWenKun/ComfyUI-Docker/tree/main/cu126-slim)
-  - Using CUDA 12.6, Python 3.12
+  - CUDA 12.6, Python 3.12
+  - PyTorch 2.14.1
 
 
 ## CUDA Image Tags - MEGAPAK
