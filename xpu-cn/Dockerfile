@@ -109,11 +109,11 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     && pip install --upgrade \
         pip wheel setuptools packaging
 
-# 默认使用南大源，如果遇到下载卡壳，可改为官方源
+# 默认使用教育网源，如果遇到下载卡壳，可改为官方源
 RUN if [ "${USING_GITHUB_ACTIONS}" = "true" ]; then \
         echo "export PT_INDEX_URL=https://download.pytorch.org/whl/xpu" > /tmp/pt_env; \
     else \
-        echo "export PT_INDEX_URL=https://mirrors.nju.edu.cn/pytorch/whl/xpu" > /tmp/pt_env; \
+        echo "export PT_INDEX_URL=https://mirrors.cernet.edu.cn/pytorch/whl/xpu" > /tmp/pt_env; \
     fi
 
 # 这里单独卸载 torch 是为了减少镜像单层大小，利于拉取时多线程下载
