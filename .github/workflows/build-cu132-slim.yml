@@ -1,0 +1,77 @@
+name: Publish 'cu132-slim' to Docker Hub
+
+on: 
+  workflow_dispatch: # Can be manually triggered
+  push: 
+    branches: [ main ]
+    paths-ignore:
+      - '**'
+      - '!cu132-slim/runtime/Dockerfile'
+      - '!cu132-slim/runtime/builder-scripts/**'
+      - '!cu132-slim/runtime/runner-scripts/**'
+      - '!.github/workflows/build-cu132-slim.yml'
+      - '!.github/current_comfyui_release.txt'
+
+jobs:
+
+  build-test-publish-cu132-slim:
+    environment: Publish to Docker Hub
+    runs-on: ubuntu-latest
+    steps:
+      -
+        name: Get current date
+        id: date
+        run: echo "date=$(date +'%Y%m%d')" >> $GITHUB_OUTPUT
+      -
+        name: Git checkout
+        uses: actions/checkout@v7
+      -
+        name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+      -
+        name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+      -
+        name: Build 'cu132-slim'
+        uses: docker/build-push-action@v7
+        with:
+          context: ./cu132-slim/runtime
+          file: ./cu132-slim/runtime/Dockerfile
+          build-args: |
+            USING_GITHUB_ACTIONS=true
+          tags: |
+            yanwk/comfyui-boot:cu132-slim
+            yanwk/comfyui-boot:cu132-slim-${{ steps.date.outputs.date }}
+          load: true
+      - 
+        name: Show 'cu132-slim' environment variables
+        run: |
+          docker run --rm \
+            --name show-env \
+            docker.io/yanwk/comfyui-boot:cu132-slim \
+            env
+      - 
+        name: Test 'cu132-slim'
+        run: |
+          docker run --rm \
+            --name comfyui-quick-test \
+            -e CLI_ARGS="--quick-test-for-ci --cpu" \
+            yanwk/comfyui-boot:cu132-slim-${{ steps.date.outputs.date }}
+      -
+        name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_ACCESSTOKEN }}
+      -
+        name: Push 'cu132-slim'
+        uses: docker/build-push-action@v7
+        with:
+          context: ./cu132-slim/runtime
+          file: ./cu132-slim/runtime/Dockerfile
+          build-args: |
+            USING_GITHUB_ACTIONS=true
+          tags: |
+            yanwk/comfyui-boot:cu132-slim
+            yanwk/comfyui-boot:cu132-slim-${{ steps.date.outputs.date }}
+          push: true
