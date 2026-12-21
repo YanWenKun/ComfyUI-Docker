@@ -27,7 +27,7 @@ mkdir -p \
 
 # Add sudo if needed
 docker run -it --rm \
-  --name comfyui-cu130 \
+  --name comfyui-cu132 \
   --pull=always \
   --runtime=nvidia \
   --gpus all \
