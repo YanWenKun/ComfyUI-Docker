@@ -155,8 +155,8 @@ Turn it off if you want stability over speed.
 |--disable-smart-memory
 |Force ComfyUI to offload models from VRAM to RAM more frequently. Slows performance but reduce memory leaks.
 
-|--lowvram
-|Force ComfyUI to split the model (UNET) into parts to use less VRAM, at the cost of speed. Use only if your GPU has less than 6 GB of VRAM.
+|--lowvram --disable-dynamic-vram
+|Force ComfyUI to run text encoders on CPU. Sacrifice speed to reduce VRAM usage. Use only if your VRAM is not enough.
 
 |--novram
 |Use system RAM only, no VRAM at all. Very slow.
