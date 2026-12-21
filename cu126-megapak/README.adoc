@@ -16,6 +16,9 @@ https://hub.docker.com/r/yanwk/comfyui-boot/tags?name=cu126-megapak[View on <Doc
 * As a result, the image is larger and receives updates later than the `slim` images, especially during PyTorch version changes, since some packages are specific to particular PyTorch versions.
 
 
+NOTE: `cu126-megapak` stays at PyTorch 2.9.1.
+
+
 ## Usage
 
 Please successfully run the `slim` image before attempting the `megapak` image. The prerequisites/setup sections are omitted from this document.
