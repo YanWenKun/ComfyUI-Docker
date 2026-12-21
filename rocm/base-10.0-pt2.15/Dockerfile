@@ -57,10 +57,14 @@ python314-tqdm \
     && rm -vf /usr/lib64/python3.14/EXTERNALLY-MANAGED \
     && update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.14 100
 
+# Note: 'libatomic' and 'libquadmath' required by ROCm 10.
+# https://rocm.docs.amd.com/en/latest/install/rocm.html
 # Note: 'half' for ONNX Runtime on ROCm.
 RUN --mount=type=cache,target=/var/cache/zypp \
     zypper --gpg-auto-import-keys \
         install --no-confirm --auto-agree-with-licenses \
+libatomic1-gcc15 \
+libquadmath0-gcc15 \
 Mesa-libGL1 \
 Mesa-libEGL-devel \
 ghc-half \
