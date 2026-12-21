@@ -63,8 +63,6 @@ python314-tqdm \
 RUN --mount=type=cache,target=/var/cache/zypp \
     zypper --gpg-auto-import-keys \
         install --no-confirm --auto-agree-with-licenses \
-libatomic1-gcc15 \
-libquadmath0-gcc15 \
 Mesa-libGL1 \
 Mesa-libEGL-devel \
 ghc-half \
@@ -92,26 +90,26 @@ RUN --mount=type=cache,target=/var/cache/zypp \
 fish
 
 ################################################################################
-# GCC 15
+# GCC 15 (Skipped. Using Default GCC 16)
 # Keep in mind that (GCC >= 13) does not implicitly include <cstdint>. Some repos will need fix before compiling.
 
-RUN --mount=type=cache,target=/var/cache/zypp \
-    zypper --gpg-auto-import-keys \
-        install --no-confirm --auto-agree-with-licenses \
-gcc15 \
-gcc15-c++ \
-cpp15 \
-    && update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-15 90 \
-    && update-alternatives --install /usr/bin/cc  cc  /usr/bin/gcc-15 90 \
-    && update-alternatives --install /usr/bin/cpp cpp /usr/bin/cpp-15 90 \
-    && update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-15 90 \
-    && update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-15 90 \
-    && update-alternatives --install /usr/bin/gcc-ar gcc-ar /usr/bin/gcc-ar-15 90 \
-    && update-alternatives --install /usr/bin/gcc-nm gcc-nm /usr/bin/gcc-nm-15 90 \
-    && update-alternatives --install /usr/bin/gcc-ranlib gcc-ranlib /usr/bin/gcc-ranlib-15 90 \
-    && update-alternatives --install /usr/bin/gcov gcov /usr/bin/gcov-15 90 \
-    && update-alternatives --install /usr/bin/gcov-dump gcov-dump /usr/bin/gcov-dump-15 90 \
-    && update-alternatives --install /usr/bin/gcov-tool gcov-tool /usr/bin/gcov-tool-15 90 
+# RUN --mount=type=cache,target=/var/cache/zypp \
+#     zypper --gpg-auto-import-keys \
+#         install --no-confirm --auto-agree-with-licenses \
+# gcc15 \
+# gcc15-c++ \
+# cpp15 \
+#     && update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-15 90 \
+#     && update-alternatives --install /usr/bin/cc  cc  /usr/bin/gcc-15 90 \
+#     && update-alternatives --install /usr/bin/cpp cpp /usr/bin/cpp-15 90 \
+#     && update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-15 90 \
+#     && update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-15 90 \
+#     && update-alternatives --install /usr/bin/gcc-ar gcc-ar /usr/bin/gcc-ar-15 90 \
+#     && update-alternatives --install /usr/bin/gcc-nm gcc-nm /usr/bin/gcc-nm-15 90 \
+#     && update-alternatives --install /usr/bin/gcc-ranlib gcc-ranlib /usr/bin/gcc-ranlib-15 90 \
+#     && update-alternatives --install /usr/bin/gcov gcov /usr/bin/gcov-15 90 \
+#     && update-alternatives --install /usr/bin/gcov-dump gcov-dump /usr/bin/gcov-dump-15 90 \
+#     && update-alternatives --install /usr/bin/gcov-tool gcov-tool /usr/bin/gcov-tool-15 90 
 
 ################################################################################
 # PyTorch
