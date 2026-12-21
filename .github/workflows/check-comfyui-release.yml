@@ -86,6 +86,7 @@ jobs:
             const workflows = [
               'build-rocm.yml',
               'build-rocm7.yml',
+              'build-rocm10.yml',
               'build-nightly.yml',
               'build-xpu-cn.yml',
               'build-cu126-megapak.yml',
