@@ -8,7 +8,7 @@ ARG USING_GITHUB_ACTIONS=false
 
 ARG REGISTRY=docker.io
 
-FROM ${REGISTRY}/yanwk/comfyui-boot:base-rocm72-pt213
+FROM ${REGISTRY}/yanwk/comfyui-boot:rocm-base-10.0-pt2.15
 
 LABEL maintainer="code@yanwk.fun"
 
@@ -36,6 +36,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install \
+        --no-build-isolation \
         -r /builder-scripts/pak7.txt
 
 # Prevent SAM-2 from installing CUDA packages

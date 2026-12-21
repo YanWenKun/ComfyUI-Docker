@@ -9,7 +9,7 @@ services:
     init: true
     container_name: comfyui-rocm
     build:
-      context: .
+      context: ./runtime
       dockerfile: Dockerfile
     image: "yanwk/comfyui-boot:rocm"
     ports:

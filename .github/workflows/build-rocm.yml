@@ -6,9 +6,9 @@ on:
     branches: [ main ]
     paths-ignore:
       - '**'
-      - '!rocm/Dockerfile'
-      - '!rocm/builder-scripts/**'
-      - '!rocm/runner-scripts/**'
+      - '!rocm/runtime/Dockerfile'
+      - '!rocm/runtime/builder-scripts/**'
+      - '!rocm/runtime/runner-scripts/**'
       - '!.github/workflows/build-rocm.yml'
       - '!.github/current_comfyui_release.txt'
 
@@ -35,8 +35,8 @@ jobs:
         name: Build 'rocm'
         uses: docker/build-push-action@v7
         with:
-          context: ./rocm
-          file: ./rocm/Dockerfile
+          context: ./rocm/runtime
+          file: ./rocm/runtime/Dockerfile
           build-args: |
             USING_GITHUB_ACTIONS=true
           tags: |
@@ -67,8 +67,8 @@ jobs:
         name: Push 'rocm'
         uses: docker/build-push-action@v7
         with:
-          context: ./rocm
-          file: ./rocm/Dockerfile
+          context: ./rocm/runtime
+          file: ./rocm/runtime/Dockerfile
           build-args: |
             USING_GITHUB_ACTIONS=true
           tags: |
