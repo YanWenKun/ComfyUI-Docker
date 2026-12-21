@@ -139,3 +139,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
         torch==2.15 torchvision torchaudio \
         --index-url https://download.pytorch.org/whl/rocm10.0 \
     && pip list
+
+ENV LD_LIBRARY_PATH="/usr/local/lib64/python3.14/site-packages/torch/lib\
+:/usr/local/lib/python3.14/site-packages/_rocm_sdk_core/lib/\
+${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
