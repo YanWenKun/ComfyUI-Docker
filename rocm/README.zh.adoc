@@ -8,24 +8,28 @@ https://hub.docker.com/r/yanwk/comfyui-boot/tags?name=rocm[在 <Docker Hub> 上�
 
 ## 版本选择
 
-* RDNA 4（Radeon RX 9000 系列）和 RDNA 3.5（Ryzen AI 300 系列）用户需使用 ROCm 7 或未来版本。
+* RDNA 4（Radeon RX 9000 系列）和 RDNA 3.5（Ryzen AI 300 系列）用户优先选 ROCm 10, 备选 ROCm 7。
 
-* RDNA 3 用户可在 ROCm 7 与 6 之间自由选择，优先选 7。
+* RDNA 3 用户优先选 ROCm 10, 备选 ROCm 7 或 6。
 
-* RDNA 2 用户推荐使用更稳定的
+* RDNA 2 用户推荐使用
 link:../rocm6/README.zh.adoc[`rocm6`]
 镜像。
 
 
 ## 镜像区别
 
-`rocm` 镜像：使用 ROCm 7.2，基于
-https://download.pytorch.org/whl/rocm7.2[PyTorch]
-发布的二进制包构建，当 PyTorch 发布新版时，`rocm` 可立即得到更新。
+`rocm` 镜像：使用 ROCm 10.0，基于
+https://download.pytorch.org/whl/rocm10.0[PyTorch]
+发布的二进制包构建。
+
+`rocm10` 镜像：使用 ROCm 10.2，基于 AMD 官方提供的
+https://hub.docker.com/r/rocm/pytorch[rocm/pytorch]
+镜像构建。
 
 `rocm7` 镜像：使用 ROCm 7.2.4，基于 AMD 官方提供的
 https://hub.docker.com/r/rocm/pytorch[rocm/pytorch]
-镜像构建，该镜像功能更全面，但更新较慢。
+镜像构建。
 
 如果不清楚如何选择，或者初次接触 ComfyUI，建议用 `rocm` 镜像，遇到兼容性问题再换用 `rocm7` 镜像。
 
@@ -35,8 +39,7 @@ https://hub.docker.com/r/rocm/pytorch[rocm/pytorch]
 * 确保宿主机已安装 AMD GPU 驱动（内核模块 `amdgpu`）。
 
 * 检查你的 GPU/CPU 是否被 ROCm 支持：
-** https://rocm.docs.amd.com/projects/install-on-linux/en/latest/reference/system-requirements.html[支持的 GPU 列表]
-** https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/compatibility/compatibilityryz/native_linux/native_linux_compatibility.html#gpu-support-matrix[支持的 Ryzen CPU (APU) 列表]
+** https://rocm.docs.amd.com/en/docs-10.0.0/compatibility/compatibility-matrix.html[支持的 GPU/CPU 列表]
 ** 或参考下表。
 
 
@@ -97,7 +100,7 @@ https://hub.docker.com/r/rocm/pytorch[rocm/pytorch]
 |===
 
 * Radeon RX 6000 系列可尝试运行，但不保证功能正常。
-** RX 6000 系列不在 ROCm 7 的官方支持列表中，但 RDNA 2 专业卡（如 W6800）仍被 ROCm 7 支持，它们的编译目标均为 `gfx1030` ，故仍有尝试价值。
+** RX 6000 系列不在 ROCm 10 的官方支持列表中，但 RDNA 2 专业卡（如 W6800）仍被 ROCm 10 支持，它们的编译目标均为 `gfx1030` ，故仍有尝试价值。
 
 参考：
 https://rocm.docs.amd.com/en/latest/reference/gpu-arch-specs.html[AMD GPU 架构列表]

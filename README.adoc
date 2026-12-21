@@ -137,8 +137,13 @@ The `megapak` images are all-in-one bundles, including development kits and doze
 
 * link:rocm/README.adoc[`rocm`]
 
-** For AMD GPUs with ROCm 7.
+** For AMD GPUs with ROCm 10.
 ** Based on PyTorch's builds (faster release).
+
+* link:rocm10/README.adoc[`rocm10`]
+
+** For AMD GPUs with ROCm 10.
+** Based on AMD's builds (comprehensive functionality).
 
 * link:rocm7/README.adoc[`rocm7`]
 

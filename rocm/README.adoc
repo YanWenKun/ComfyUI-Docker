@@ -8,9 +8,9 @@ https://hub.docker.com/r/yanwk/comfyui-boot/tags?name=rocm[View on <Docker Hub>]
 
 ## Version Choice
 
-* RDNA 4 (Radeon RX 9000 series) and RDNA 3.5 (Ryzen AI 300 series) users need to use ROCm 7 or later.
+* RDNA 4 (Radeon RX 9000 series) and RDNA 3.5 (Ryzen AI 300 series) users need to use ROCm 7 or 10 or later.
 
-* RDNA 3 users can freely choose between ROCm 7 and 6, with 7 being preferred.
+* RDNA 3 users can freely choose between ROCm 10, 7 and 6, with 10 being preferred.
 
 * RDNA 2 users are recommended to use the more stable
 link:../rocm6/README.adoc[`rocm6`]
@@ -19,16 +19,21 @@ image.
 ## Differences Between Images
 
 * `rocm` :
-
-** ROCm 7.2
+** ROCm 10.0
 ** Based on the binary packages released by
-https://download.pytorch.org/whl/rocm7.2[PyTorch], and can be updated immediately when a new version of PyTorch is released.
+https://download.pytorch.org/whl/rocm10.0[PyTorch].
+
+* `rocm10` :
+** ROCm 10.2
+** Based on the official
+https://hub.docker.com/r/rocm/pytorch[rocm/pytorch]
+image provided by AMD.
 
 * `rocm7` :
 ** ROCm 7.2.4
 ** Based on the official
 https://hub.docker.com/r/rocm/pytorch[rocm/pytorch]
-image provided by AMD, which offers more comprehensive functionality but is updated less frequently.
+image provided by AMD.
 
 If you are unsure which to choose, or are new to ComfyUI, it is recommended to use the `rocm` image first. If you encounter compatibility issues, then switch to the `rocm7` image.
 
@@ -37,8 +42,7 @@ If you are unsure which to choose, or are new to ComfyUI, it is recommended to u
 * Make sure AMD GPU driver (kernel module `amdgpu`) is installed on your host system.
 
 * Check if your GPU/CPU is supported by ROCm:
-** https://rocm.docs.amd.com/projects/install-on-linux/en/latest/reference/system-requirements.html[Supported GPU list]
-** https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/compatibility/compatibilityryz/native_linux/native_linux_compatibility.html#gpu-support-matrix[Supported Ryzen CPU (APU) list]
+** https://rocm.docs.amd.com/en/docs-10.0.0/compatibility/compatibility-matrix.html[Supported GPU/CPU list]
 ** Or follow the table below.
 
 ## Essential Environment Variables
@@ -98,7 +102,7 @@ You need to add these configuration into the command of `docker run` or `podman 
 |===
 
 * Radeon RX 6000 series may work, but there is no guarantee. 
-** They are not officially supported by ROCm 7. But PRO GPUs of RDNA 2 (W6800, V620) are supported. They share the same build target `gfx1030`.
+** They are not officially supported by ROCm 10. But PRO GPUs of RDNA 2 (W6800, V620) are supported. They share the same build target `gfx1030`.
 
 Reference: 
 https://rocm.docs.amd.com/en/latest/reference/gpu-arch-specs.html[AMD GPU arch specs]

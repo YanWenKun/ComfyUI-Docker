@@ -139,8 +139,13 @@ https://github.com/pytorch/pytorch/blob/v2.16.0/.ci/wheel/linux/build_env_setup.
 
 * link:rocm/README.zh.adoc[`rocm`]
 
-** 使用最新的 ROCm 7
+** 使用最新的 ROCm 10
 ** 基于 PyTorch 的发布包构建（更新较快）
+
+* link:rocm10/README.zh.adoc[`rocm10`]
+
+** 使用最新的 ROCm 10
+** 基于 AMD 的镜像构建（功能更全面）
 
 * link:rocm7/README.zh.adoc[`rocm7`]
 
