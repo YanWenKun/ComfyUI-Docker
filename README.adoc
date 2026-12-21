@@ -101,11 +101,11 @@ https://github.com/pytorch/pytorch/blob/v2.16.0/.ci/wheel/linux/build_env_setup.
 
 The `slim` images start with only ComfyUI and ComfyUI-Manager, yet include many dependencies to make future Custom Node installation easier. Recommended for beginners.
 
-* link:cu134/README.adoc[`cu134-slim`]
+* link:cu134-slim/README.adoc[`cu134-slim`]
 ** CUDA 13.4, Python 3.13 (with GIL), No xFormers
 ** PyTorch 2.16.0 (or newer)
 
-* link:cu132/README.adoc[`cu132-slim`] ⭐
+* link:cu132-slim/README.adoc[`cu132-slim`] ⭐
 ** CUDA 13.2, Python 3.13 (with GIL), No xFormers
 ** PyTorch 2.16.0 (or newer)
 

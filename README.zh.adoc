@@ -100,11 +100,11 @@ https://github.com/pytorch/pytorch/blob/v2.16.0/.ci/wheel/linux/build_env_setup.
 
 `slim` 镜像仅预装基本的 ComfyUI 与 Manager，同时预装大量依赖项，方便后续无痛安装热门自定义节点（扩展插件）。推荐初学者使用。
 
-* link:cu134/README.adoc[`cu134-slim`]
+* link:cu134-slim/README.adoc[`cu134-slim`]
 ** CUDA 13.4, Python 3.13 (GIL 版本), 无 xFormers
 ** PyTorch 2.16+
 
-* link:cu132/README.adoc[`cu132-slim`] ⭐
+* link:cu132-slim/README.adoc[`cu132-slim`] ⭐
 ** CUDA 13.2, Python 3.13 (GIL 版本), 无 xFormers
 ** PyTorch 2.16+
 
