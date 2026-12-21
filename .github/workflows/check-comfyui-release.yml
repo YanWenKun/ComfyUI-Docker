@@ -75,7 +75,7 @@ jobs:
             echo "Updated .github/current_comfyui_release.txt -> $latest"
           fi
 
-      # Ugly workaround: Bots' pushes don't trigger workflows,
+      # Ugly workaround: Pushes by bots won't trigger workflows,
       # so we have to trigger them manually.
       - name: Trigger dependent workflows
         if: ${{ steps.compare.outputs.changed == 'true' }}
@@ -91,7 +91,9 @@ jobs:
               'build-cu126-megapak.yml',
               'build-cu128-megapak.yml',
               'build-cu130-slim-v2.yml',
-              'build-cu130-megapak-pt211.yml'
+              'build-cu130-megapak-pt211.yml',
+              'build-cu132-slim.yml',
+              'build-cu134-slim.yml'
             ];
             const owner = context.repo.owner;
             const repo = context.repo.repo;
