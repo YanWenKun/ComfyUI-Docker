@@ -20,7 +20,6 @@ nh3
 numba
 omegaconf
 piexif
-pixeloe
 protobuf
 psutil
 pydantic
