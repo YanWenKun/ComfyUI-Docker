@@ -51,10 +51,10 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 # Ref: https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/frameworks/pytorch/install.html
 # Ref: https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/inference/onnxruntime.html
 
-RUN --mount=type=cache,target=/root/.cache/pip \
-    pip install \
-        --extra-index-url https://stable.repo.amd.com/rocm/onnxruntime/whl-next/ \
-"onnxruntime-ep-migraphx==1.0.0+rocm10.2.0"
+# RUN --mount=type=cache,target=/root/.cache/pip \
+#     pip install \
+#         --extra-index-url https://stable.repo.amd.com/rocm/onnxruntime/whl-next/ \
+# "onnxruntime-ep-migraphx==1.0.0+rocm10.2.0"
 
 # The /builder-scripts is also used as a compile-install workspace for some Python packages
 COPY builder-scripts/.  /builder-scripts/
