@@ -6,7 +6,7 @@ services:
     image: "yanwk/comfyui-boot:cu134-slim"
     pull_policy: daily
     build:
-      context: .
+      context: ./runtime
       dockerfile: Dockerfile
     ports:
       - "8188:8188"
