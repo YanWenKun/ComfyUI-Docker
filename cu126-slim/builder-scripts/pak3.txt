@@ -11,7 +11,7 @@ matplotlib
 nvidia-ml-py
 omegaconf
 onnx
-onnxruntime-gpu
+onnxruntime-gpu==1.26.0
 opencv-contrib-python-headless
 pandas
 pilgram
