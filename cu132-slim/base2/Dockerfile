@@ -54,15 +54,10 @@ RUN --mount=type=cache,target=/root/.cache/pip \
         -c /builder-scripts/constraints.txt \
         -r /builder-scripts/pak7.txt
 
-# Temp-fix for ONNX Runtime on CUDA 13
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install \
         flatbuffers numpy packaging protobuf sympy \
-    && pip install onnxruntime onnxruntime-gpu \
-    && pip uninstall --yes onnxruntime-gpu \
-    && pip install --no-deps \
-        onnxruntime-gpu \
-        --index-url https://aiinfra.pkgs.visualstudio.com/PublicPackages/_packaging/ort-cuda-13-nightly/pypi/simple/
+    && pip install onnxruntime onnxruntime-gpu
 
 ################################################################################
 # Pre-download a ComfyUI bundle in the image (will update later)
