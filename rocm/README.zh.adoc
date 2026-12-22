@@ -51,24 +51,50 @@ https://hub.docker.com/r/rocm/pytorch[rocm/pytorch]
 |===
 | GPU 架构 | 需配置的环境变量 |  GPU 型号
 
-.4+| RDNA 4 (gfx1201)
-.4+| `-e HSA_OVERRIDE_GFX_VERSION=12.0.1 \`
+.5+| RDNA 4 (gfx1201)
+.5+| `-e HSA_OVERRIDE_GFX_VERSION=12.0.1 \`
 | Radeon AI PRO R9700
+| Radeon AI PRO R9600
 | Radeon RX 9070 XT
 | Radeon RX 9070
 | Radeon RX 9070 GRE
 
-.2+| RDNA 4 (gfx1200)
-.2+| `-e HSA_OVERRIDE_GFX_VERSION=12.0.0 \`
+.3+| RDNA 4 (gfx1200)
+.3+| `-e HSA_OVERRIDE_GFX_VERSION=12.0.0 \`
 | Radeon RX 9060 XT
 | Radeon RX 9060
+| Radeon RX 9050
 
-.3+| RDNA 3.5 (gfx1151)
-.3+| `-e HSA_OVERRIDE_GFX_VERSION=11.5.1 \` + 
+.4+| RDNA 3.5 (gfx1153)
+.4+| `-e HSA_OVERRIDE_GFX_VERSION=11.5.3 \` + 
 `-e HIP_VISIBLE_DEVICES=0 \`
+| Ryzen AI PRO 435
+| Ryzen AI 445
+| Ryzen AI 435
+| Ryzen AI 430
+
+.9+| RDNA 3.5 (gfx1152)
+.9+| `-e HSA_OVERRIDE_GFX_VERSION=11.5.2 \` + 
+`-e HIP_VISIBLE_DEVICES=0 \`
+| Ryzen AI PRO 450
+| Ryzen AI PRO 350
+| Ryzen AI PRO 440
+| Ryzen AI PRO 340
+| Ryzen AI 450
+| Ryzen AI 350
+| Ryzen AI 345
+| Ryzen AI 340
+| Ryzen AI 330
+
+.6+| RDNA 3.5 (gfx1151)
+.6+| `-e HSA_OVERRIDE_GFX_VERSION=11.5.1 \` + 
+`-e HIP_VISIBLE_DEVICES=0 \`
+| Ryzen AI Max+ 495
 | Ryzen AI Max+ 395
+| Ryzen AI Max 490
 | Ryzen AI Max 390
-| Ryzen AI Max 385
+| Ryzen AI Max 480
+| Ryzen AI Max 380
 
 .3+| RDNA 3.5 (gfx1150)
 .3+| `-e HSA_OVERRIDE_GFX_VERSION=11.5.0 \` + 
@@ -76,6 +102,10 @@ https://hub.docker.com/r/rocm/pytorch[rocm/pytorch]
 | Ryzen AI 9 HX 375
 | Ryzen AI 9 HX 370
 | Ryzen AI 9 365
+
+.1+| RDNA 3 (gfx1102)
+.1+| `-e HSA_OVERRIDE_GFX_VERSION=11.0.2 \`
+| Radeon RX 7600
 
 .4+| RDNA 3 (gfx1101)
 .4+| `-e HSA_OVERRIDE_GFX_VERSION=11.0.1 \`
