@@ -72,7 +72,7 @@ docker run -it --rm \
   -v "$(pwd)"/storage-user/output:/root/ComfyUI/output \
   -v "$(pwd)"/storage-user/user-profile:/root/ComfyUI/user \
   -v "$(pwd)"/storage-user/user-scripts:/root/user-scripts \
-  -e CLI_ARGS="--fast" \
+  -e CLI_ARGS="--fast --enable-manager --enable-manager-legacy-ui" \
   yanwk/comfyui-boot:cu134-megapak-pt216
 ----
 
@@ -110,7 +110,7 @@ podman run -it --rm \
   -v "$(pwd)"/storage-user/output:/root/ComfyUI/output \
   -v "$(pwd)"/storage-user/user-profile:/root/ComfyUI/user \
   -v "$(pwd)"/storage-user/user-scripts:/root/user-scripts \
-  -e CLI_ARGS="--fast" \
+  -e CLI_ARGS="--fast --enable-manager --enable-manager-legacy-ui" \
   docker.io/yanwk/comfyui-boot:cu134-megapak-pt216
 ----
 

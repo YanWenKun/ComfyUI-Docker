@@ -23,7 +23,7 @@ services:
       - "./storage-user/user-profile:/root/ComfyUI/user"
       - "./storage-user/user-scripts:/root/user-scripts"
     environment:
-      - CLI_ARGS=
+      - "CLI_ARGS=--fast --enable-manager --enable-manager-legacy-ui"
     security_opt:
       # - "label=type:nvidia_container_t"
       - "label=disable"
