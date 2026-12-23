@@ -74,7 +74,7 @@ Recommended for beginners.
 
 All-in-one bundles, including dev kits and many Custom Nodes for ComfyUI.
 
-- `cu130-megapak-pt211` [\[doc\]](https://github.com/YanWenKun/ComfyUI-Docker/tree/main/cu134-megapak-pt216)
+- `cu134-megapak-pt216` [\[doc\]](https://github.com/YanWenKun/ComfyUI-Docker/tree/main/cu134-megapak-pt216)
   - Using CUDA 13.4, Python 3.13 (with GIL), GCC 14, PyTorch 2.16.0
 
 - `cu130-megapak-pt211` [\[doc\]](https://github.com/YanWenKun/ComfyUI-Docker/tree/main/cu130-megapak-pt211)
