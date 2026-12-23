@@ -51,7 +51,7 @@ use_uv = False
 security_level = weak
 downgrade_blacklist = torch, torchvision, torchaudio
 db_mode = local
-network_mode = personal_cloud
+network_mode = private
 EOF
 
 cat <<EOF > /default-comfyui-bundle/ComfyUI/user/__manager/channels.list
