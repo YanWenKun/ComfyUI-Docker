@@ -94,7 +94,8 @@ jobs:
               'build-cu130-slim-v2.yml',
               'build-cu130-megapak-pt211.yml',
               'build-cu132-slim.yml',
-              'build-cu134-slim.yml'
+              'build-cu134-slim.yml',
+              'build-cu134-megapak-pt216.yml'
             ];
             const owner = context.repo.owner;
             const repo = context.repo.repo;
