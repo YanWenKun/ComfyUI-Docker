@@ -57,7 +57,7 @@ jobs:
         run: |
           docker run --rm \
             --name comfyui-quick-test \
-            -e CLI_ARGS="--quick-test-for-ci --cpu" \
+            -e CLI_ARGS="--quick-test-for-ci --cpu --enable-manager --enable-manager-legacy-ui" \
             yanwk/comfyui-boot:cu134-megapak-pt216-${{ steps.date.outputs.date }}
       -
         name: Login to Docker Hub
