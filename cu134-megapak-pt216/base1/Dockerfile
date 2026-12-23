@@ -48,7 +48,7 @@ cuda-toolkit-13-config-common \
 cuda-toolkit-config-common \
     && dnf install -y \
 cuda-compat-13-4
-# ^ The the CUDA Compatibility package should be already installed by the previous step.
+# ^ The CUDA Compatibility package should be already installed by the previous step.
 # This step act as a fail-safe.
 
 # "runtime"
