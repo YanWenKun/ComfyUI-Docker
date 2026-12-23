@@ -121,6 +121,9 @@ The `slim` images start with only ComfyUI and ComfyUI-Manager, yet include many 
 
 The `megapak` images are all-in-one bundles, including development kits and dozens of Custom Nodes (plugins) for ComfyUI.
 
+* link:cu134-megapak-pt216/README.adoc[`cu134-megapak-pt216`]
+** CUDA 13.4, Python 3.13 (with GIL), GCC 14, PyTorch 2.16.0
+
 * link:cu130-megapak-pt211/README.adoc[`cu130-megapak-pt211`]
 ** CUDA 13.0, Python 3.13 (with GIL), GCC 14, PyTorch 2.11.0
 

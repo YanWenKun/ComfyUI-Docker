@@ -120,6 +120,9 @@ https://github.com/pytorch/pytorch/blob/v2.16.0/.ci/wheel/linux/build_env_setup.
 
 `megapak` 镜像为整合包，包含开发套件与常用自定义节点（扩展插件）。
 
+* link:cu134-megapak-pt216/README.adoc[`cu134-megapak-pt216`]
+** CUDA 13.4, Python 3.13 (GIL 版本), GCC 14, PyTorch 2.16.0
+
 * link:cu130-megapak-pt211/README.adoc[`cu130-megapak-pt211`]
 ** CUDA 13.0, Python 3.13 (GIL 版本), GCC 14, PyTorch 2.11.0
 
