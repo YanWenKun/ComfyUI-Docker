@@ -17,7 +17,6 @@ ARG DEBIAN_FRONTEND=noninteractive
 SHELL ["/usr/bin/bash", "-euo", "pipefail", "-c"]
 
 ARG PIP_ROOT_USER_ACTION='ignore'
-ARG PIP_NO_BUILD_ISOLATION=1
 
 RUN --mount=type=cache,target=/var/cache/apt \
     apt-get update \
