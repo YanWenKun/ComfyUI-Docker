@@ -14,7 +14,6 @@ LABEL maintainer="code@yanwk.fun"
 ARG USING_GITHUB_ACTIONS=false
 
 ARG PIP_ROOT_USER_ACTION='ignore'
-ARG PIP_NO_BUILD_ISOLATION=1
 
 ################################################################################
 # CUDA packgages for PyTorch 2.16.0+cu134
