@@ -199,12 +199,12 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     && rm -vf /tmp/pt_env \
     && pip list
 
-# 阻止 Manager 每次启动时都进行缓存更新（"FETCH ComfyRegistry Data"）
-RUN cd /usr/local/lib/python3.14/site-packages/comfyui_manager/legacy/ \
-    && echo "编辑文件: $(pwd)/manager_server.py" \
-    && echo "删除代码行:" \
-    && grep -n "run(default_cache_update())" ./manager_server.py \
-    && sed -i '/run(default_cache_update())/d' ./manager_server.py
+# # 阻止 Manager 每次启动时都进行缓存更新（"FETCH ComfyRegistry Data"）
+# RUN cd /usr/local/lib/python3.14/site-packages/comfyui_manager/legacy/ \
+#     && echo "编辑文件: $(pwd)/manager_server.py" \
+#     && echo "删除代码行:" \
+#     && grep -n "run(default_cache_update())" ./manager_server.py \
+#     && sed -i '/run(default_cache_update())/d' ./manager_server.py
 
 ################################################################################
 # 绑定环境变量 (依赖库 .so 文件)

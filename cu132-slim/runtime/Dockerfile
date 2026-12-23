@@ -34,11 +34,6 @@ RUN --mount=type=cache,target=/root/.cache/pip \
         -r '/default-comfyui-bundle/ComfyUI/manager_requirements.txt' \
     && pip list
 
-# Disable ComfyUI-Manager's cache update on startup ("FETCH ComfyRegistry Data")
-RUN cd /usr/local/lib/python3.13/site-packages/comfyui_manager/legacy/ \
-    && echo "Deleting the line in $(pwd)/manager_server.py:" \
-    && grep -n "run(default_cache_update())" ./manager_server.py \
-    && sed -i '/run(default_cache_update())/d' ./manager_server.py
 
 ################################################################################
 
