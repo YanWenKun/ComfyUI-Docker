@@ -29,9 +29,7 @@ filelock
 func-timeout
 gguf
 GitPython
-google-generativeai
 groundingdino-py
-hf-xet
 hydra-core
 imageio-ffmpeg
 iopath
