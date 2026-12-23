@@ -112,7 +112,7 @@ https://github.com/JamePeng/llama-cpp-python/releases/download/v0.4.11-cu132-lin
 # FastVideo
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install --no-build-isolation \
-        flashinfer-python orjson python-multipart h5py wandb test-tube pytest flask flask_restful cloudpickle gpustat watch remote-pdb pyarrow \
+        setuptools-scm flashinfer-python orjson python-multipart h5py wandb test-tube pytest flask flask_restful cloudpickle gpustat watch remote-pdb pyarrow \
     && pip install --no-deps --no-build-isolation \
         fastvideo \
 https://github.com/YanWenKun/ComfyUI-Containerfiles/releases/download/fastvideo-kernel-py313-r3/fastvideo_kernel-0.3.5-cp313-cp313-linux_x86_64.whl
