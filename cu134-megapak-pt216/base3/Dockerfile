@@ -50,6 +50,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install \
+        --no-build-isolation \
         -c /builder-scripts/constraints.txt \
         -r /builder-scripts/pak7.txt
 
