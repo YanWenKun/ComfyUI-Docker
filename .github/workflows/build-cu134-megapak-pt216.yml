@@ -49,9 +49,9 @@ jobs:
           docker run --rm \
             --name show-env \
             docker.io/yanwk/comfyui-boot:cu134-megapak-pt216 \
-            env \
+            'env \
             && echo "====" \
-            && ldconfig -p
+            && ldconfig -p'
       - 
         name: Test 'cu134-megapak-pt216'
         run: |
