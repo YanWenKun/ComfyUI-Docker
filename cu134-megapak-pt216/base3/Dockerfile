@@ -25,43 +25,41 @@ RUN --mount=type=cache,target=/var/cache/dnf \
 
 COPY builder-scripts/.  /builder-scripts/
 
-# Generate a version constraints file to pin PyTorch (prevent later installs from changing its version)
+# Generate a version constraints file to pin PyTorch (prevent later installs from changing its version).
+# Add it to PIP config file, which will be cleared in the final image.
 RUN pip list --format=freeze \
         | awk -F== 'BEGIN{want["torch"]=1;want["torchvision"]=1;want["torchaudio"]=1} $1 in want{print $1 "==" $2}' \
         > /builder-scripts/constraints.txt \
     && echo "Pinned PyTorch version:" \
-    && cat /builder-scripts/constraints.txt
+    && cat /builder-scripts/constraints.txt \
+    && pip config set global.constraint /builder-scripts/constraints.txt
 
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install \
-        -c /builder-scripts/constraints.txt \
         -r /builder-scripts/pak2.txt
 
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install \
-        -c /builder-scripts/constraints.txt \
         -r /builder-scripts/pak3.txt
 
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install \
-        -c /builder-scripts/constraints.txt \
         -r /builder-scripts/pak5.txt
 
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install \
-        -c /builder-scripts/constraints.txt \
         -r /builder-scripts/pak6.txt
 
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install \
         --no-build-isolation \
-        -c /builder-scripts/constraints.txt \
         -r /builder-scripts/pak7.txt
 
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install \
         flatbuffers numpy packaging protobuf sympy \
-    && pip install onnxruntime onnxruntime-gpu
+    && pip install \
+        onnxruntime onnxruntime-gpu
 
 # Temp-fix: Prevent SAM-2 from re-installing CUDA packages
 # SAM-2 is used by ComfyUI-Impact-Pack
@@ -107,7 +105,8 @@ https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1
     && pip install \
 https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1.8.0/flash_attn_3-3.0.0+cu132torch2.16gite2743ab-cp39-abi3-linux_x86_64.whl \
     # FlashAttention 4
-    && pip install --pre "flash-attn-4[cu13]"
+    && pip install \
+--pre "flash-attn-4[cu13]"
 
 # llama-cpp-python
 RUN --mount=type=cache,target=/root/.cache/pip \
