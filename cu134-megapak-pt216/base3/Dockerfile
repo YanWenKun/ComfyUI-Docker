@@ -103,7 +103,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1.8.0/flash_attn-2.8.3+cu134torch2.16-cp313-cp313-linux_x86_64.whl \
     # FlashAttention 3
     && pip install \
-https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1.8.0/flash_attn_3-3.0.0+cu132torch2.16gite2743ab-cp39-abi3-linux_x86_64.whl \
+https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1.8.0/flash_attn_3-3.0.0+cu134torch2.16gite2743ab-cp39-abi3-linux_x86_64.whl \
     # FlashAttention 4
     && pip install \
 --pre "flash-attn-4[cu13]"
@@ -111,7 +111,7 @@ https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1
 # llama-cpp-python
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install \
-https://github.com/JamePeng/llama-cpp-python/releases/download/v0.4.11-cu132-linux-20261219/llama_cpp_python-0.4.11+cu132-cp313-cp313-linux_x86_64.whl
+https://github.com/JamePeng/llama-cpp-python/releases/download/v0.4.12-cu132-linux-20261225/llama_cpp_python-0.4.12+cu132-cp313-cp313-linux_x86_64.whl
 
 # FastVideo
 RUN --mount=type=cache,target=/root/.cache/pip \
