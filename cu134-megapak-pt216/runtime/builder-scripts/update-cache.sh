@@ -81,6 +81,9 @@ security_level = weak
 downgrade_blacklist = torch, torchvision, torchaudio
 db_mode = local
 network_mode = personal_cloud
+allow_git_url_install = True
+allow_pip_install = True
+allow_flagged_nodepack_install = True
 EOF
 
 echo "########################################"
