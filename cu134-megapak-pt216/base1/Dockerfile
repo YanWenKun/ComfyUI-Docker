@@ -8,13 +8,11 @@
 # Ref: https://gitlab.com/nvidia/container-images/cuda/-/tree/master/dist/13.4.3
 #
 # Note:
-# cuDNN, NCCL and NVSHMEM version depends on the PyTorch version
-# (PyTorch is not using the exact version as in NVIDIA's images).
-# They will installed in the next image (base2).
-#
-# PyTorch is not using the exact same versions of cuBLAS, cuSOLVER, (cuSPARSE)
-# compared to the NVIDIA's image.
-# But we are overriding them anyway.
+# PyTorch is not using the exact same versions as NVIDIA's images.
+# - For cuDNN, NCCL and NVSHMEM:
+#   These will be installed in the next image (base2), matching PyTorch's versions.
+# - For cuBLAS, cuSOLVER, and cuSPARSE/cuSPARSELt:
+#   These will be overridden anyway.
 ################################################################################
 
 # Registry mirror
@@ -48,8 +46,7 @@ cuda-toolkit-13-config-common \
 cuda-toolkit-config-common \
     && dnf install -y \
 cuda-compat-13-4
-# ^ The CUDA Compatibility package should be already installed by the previous step.
-# This step act as a fail-safe.
+# ^ CUDA Compatibility package, better to install it separately.
 
 # "runtime"
 # Exclude libnccl
@@ -97,12 +94,12 @@ RUN --mount=type=cache,target=/var/cache/dnf \
 cuda-libraries-devel-13-4
 
 # Additional
+# cuSPARSELt, includes libcusparselt0-cuda-13 and libcusparselt0-devel-cuda-13
 RUN --mount=type=cache,target=/var/cache/dnf \
     dnf install -y \
 cusparselt-cuda-13
-# ^ Includes libcusparselt0-cuda-13 and libcusparselt0-devel-cuda-13
 
-# Note: there are some compatibility fixes in NVIDIA's images
+# Note: There are some compatibility fixes in the NVIDIA's images
 # https://gitlab.com/nvidia/container-images/cuda/-/work_items/47
 # But we are building for new platforms so no need for the hassle.
 
