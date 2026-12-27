@@ -3,9 +3,8 @@
 # A image for testing with latest ComfyUI and nightly/experimental dependencies.
 #
 # Note about Ubuntu 26.04:
-# - GCC 15
-# - The Docker image uses glibc 2.42, but the daily ISO uses glibc 2.43.
-#   Expect upgrades in the future.
+# - GCC 16
+# - glibc 2.43
 ################################################################################
 
 ARG REGISTRY=docker.io
