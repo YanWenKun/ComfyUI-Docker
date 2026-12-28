@@ -102,33 +102,35 @@ https://github.com/pytorch/pytorch/blob/v2.16.0/.ci/wheel/linux/build_env_setup.
 The `slim` images start with only ComfyUI and ComfyUI-Manager, yet include many dependencies to make future Custom Node installation easier. Recommended for beginners.
 
 * link:cu134-slim/README.adoc[`cu134-slim`]
-** CUDA 13.4, Python 3.13 (with GIL), No xFormers
-** PyTorch 2.16.0 (or newer)
+** CUDA 13.4, Python 3.13
+** PyTorch 2.16+
 
 * link:cu132-slim/README.adoc[`cu132-slim`] ⭐
-** CUDA 13.2, Python 3.13 (with GIL), No xFormers
-** PyTorch 2.16.0 (or newer)
+** CUDA 13.2, Python 3.13
+** PyTorch 2.16+
 
 * link:cu130-slim-v2/README.adoc[`cu130-slim-v2`]
-** CUDA 13.0, Python 3.13 (with GIL), No xFormers
+** CUDA 13.0, Python 3.13
 ** PyTorch 2.14.1
 
 * link:cu126-slim/README.adoc[`cu126-slim`]
 ** CUDA 12.6, Python 3.12
-** PyTorch 2.14.1
+** PyTorch 2.14.1, xFormers
 
 ### MEGAPAK
 
 The `megapak` images are all-in-one bundles, including development kits and dozens of Custom Nodes (plugins) for ComfyUI.
 
 * link:cu134-megapak-pt216/README.adoc[`cu134-megapak-pt216`]
-** CUDA 13.4, Python 3.13 (with GIL), GCC 14, PyTorch 2.16.0
+** CUDA 13.4, Python 3.13, GCC 14, PyTorch 2.16.0, xFormers
 
 * link:cu130-megapak-pt211/README.adoc[`cu130-megapak-pt211`]
-** CUDA 13.0, Python 3.13 (with GIL), GCC 14, PyTorch 2.11.0
+** CUDA 13.0, Python 3.13, GCC 14, PyTorch 2.11.0, xFormers
 
 * link:cu126-megapak/README.adoc[`cu126-megapak`]
-** CUDA 12.6, Python 3.12, GCC 13, PyTorch 2.9.1
+** CUDA 12.6, Python 3.12, GCC 13, PyTorch 2.9.1, xFormers
+
+All images use the Python GIL version.
 
 ### Testing
 

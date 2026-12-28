@@ -99,7 +99,7 @@ RUN --mount=type=cache,target=/var/cache/dnf \
     dnf install -y \
 cusparselt-cuda-13
 
-# Note: There are some compatibility fixes in the NVIDIA's images
+# Note: There are some compatibility fixes in NVIDIA's images
 # https://gitlab.com/nvidia/container-images/cuda/-/work_items/47
 # But we are building for new platforms so no need for the hassle.
 

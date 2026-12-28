@@ -56,18 +56,18 @@ Start with only ComfyUI and ComfyUI-Manager, yet include many dependencies to ma
 Recommended for beginners.
 
 - `cu134-slim` [\[doc\]](https://github.com/YanWenKun/ComfyUI-Docker/tree/main/cu134-slim)
-  - CUDA 13.4, Python 3.13. No xFormers by default
+  - CUDA 13.4, Python 3.13
 
 - `cu132-slim` [\[doc\]](https://github.com/YanWenKun/ComfyUI-Docker/tree/main/cu132-slim) ⭐
-  - CUDA 13.2, Python 3.13. No xFormers by default
+  - CUDA 13.2, Python 3.13
 
 - `cu130-slim-v2` [\[doc\]](https://github.com/YanWenKun/ComfyUI-Docker/tree/main/cu130-slim-v2)
-  - CUDA 13.0, Python 3.13. No xFormers by default
+  - CUDA 13.0, Python 3.13
   - PyTorch 2.14.1
 
 - `cu126-slim` [\[doc\]](https://github.com/YanWenKun/ComfyUI-Docker/tree/main/cu126-slim)
   - CUDA 12.6, Python 3.12
-  - PyTorch 2.14.1
+  - PyTorch 2.14.1, xFormers
 
 
 ## CUDA Image Tags - MEGAPAK
@@ -75,13 +75,13 @@ Recommended for beginners.
 All-in-one bundles, including dev kits and many Custom Nodes for ComfyUI.
 
 - `cu134-megapak-pt216` [\[doc\]](https://github.com/YanWenKun/ComfyUI-Docker/tree/main/cu134-megapak-pt216)
-  - Using CUDA 13.4, Python 3.13 (with GIL), GCC 14, PyTorch 2.16.0
+  - CUDA 13.4, Python 3.13, GCC 14, PyTorch 2.16.0, xFormers
 
 - `cu130-megapak-pt211` [\[doc\]](https://github.com/YanWenKun/ComfyUI-Docker/tree/main/cu130-megapak-pt211)
-  - Using CUDA 13.0, Python 3.13 (with GIL), GCC 14, PyTorch 2.11.0
+  - CUDA 13.0, Python 3.13, GCC 14, PyTorch 2.11.0, xFormers
 
 - `cu126-megapak` [\[doc\]](https://github.com/YanWenKun/ComfyUI-Docker/tree/main/cu126-megapak)
-  - Using CUDA 12.6, Python 3.12, GCC 13, PyTorch 2.9.1
+  - CUDA 12.6, Python 3.12, GCC 13, PyTorch 2.9.1, xFormers
 
 
 ## More Image Tags
